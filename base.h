@@ -29,6 +29,8 @@ THE SOFTWARE.
 
 #pragma once
 
+#include "log.h"
+
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -86,46 +88,6 @@ inline std::string ExtractExtension(const std::string& path)
   return path.substr(dot_id + 1);
 }
 
-
-#define BLAST_ASSERT(X) \
-{ \
-  if (!(X)) \
-  { \
-    std::string info( "assertion failed @" ); \
-	  info += std::strrchr(__FILE__, '\\') ? std::strrchr(__FILE__, '\\') + 1 : __FILE__ ; \
-	  info += "," + std::to_string(__LINE__) + '\n'; \
-	  throw std::runtime_error(info); \
-  } \
-}  
-
-
-
-namespace RayGene3D
-{
-  static void WriteLog(const char* format, ...)
-  {
-    std::time_t t = std::time(nullptr);
-    std::tm* tm = localtime(&t);
-
-    va_list ap;
-    va_start(ap, format);
-    char message[1024];
-    vsnprintf(message, sizeof(message), format, ap);
-    printf("[%2.2i/%2.2i/%4.4i %2.2i:%2.2i:%2.2i] >> %s\n", tm->tm_mday, tm->tm_mon + 1, tm->tm_year + 1900, tm->tm_hour, tm->tm_min, tm->tm_sec, message);
-    FILE* file = fopen("blast3d.log", "a+");
-    if (file)
-    {
-      fprintf(file, "[%2.2i/%2.2i/%4.4i %2.2i:%2.2i:%2.2i] >> %s\n", tm->tm_mday, tm->tm_mon + 1, tm->tm_year + 1900, tm->tm_hour, tm->tm_min, tm->tm_sec, message);
-      fclose(file);
-    }
-    va_end(ap);
-  }
-}
-
-#define BLAST_LOG(X,...) \
-{ \
-  RayGene3D::WriteLog(X, ##__VA_ARGS__); \
-} 
 
 namespace RayGene3D
 {
