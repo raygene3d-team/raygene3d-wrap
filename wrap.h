@@ -41,12 +41,10 @@ namespace RayGene3D
     std::list<std::weak_ptr<Broker>> brokers;
 
   public:
-    void Initialize() override;
     void Use() override;
-    void Discard() override;
 
   public:
-    const std::unique_ptr<Core>& GetCore() const { return core; }
+    Core& GetCore() const { return *core; }
     const std::unique_ptr<Util>& GetUtil() const { return util; }
 
   public:
@@ -55,7 +53,7 @@ namespace RayGene3D
     //void RemoveBroker(const std::shared_ptr<Broker>& broker) { return brokers.remove(broker); }
 
   public:
-    Wrap(Core::DeviceType device, Util::StorageType storage);
+    Wrap(Core::DeviceType device, const DeviceDesc& desc, Util::StorageType storage);
     virtual ~Wrap();
   };
 }

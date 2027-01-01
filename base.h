@@ -305,9 +305,7 @@ namespace RayGene3D
     //uint32_t count{ 0u };
 
   public:
-    virtual void Initialize() = 0;
     virtual void Use() = 0;
-    virtual void Discard() = 0;
 
   public:
     const std::string& GetName() const { return name; }
@@ -317,8 +315,14 @@ namespace RayGene3D
  //   uint32_t GetCount() const { return count; }
 
   public:
-    Usable(const std::string& name) : name(name) {};
-    virtual ~Usable() {}
+    Usable(const std::string& name) : name(name) {}
+    virtual ~Usable() = default;
+
+    // Other objects retain references to this instance. Move its owner instead.
+    Usable(const Usable&) = delete;
+    Usable& operator=(const Usable&) = delete;
+    Usable(Usable&&) = delete;
+    Usable& operator=(Usable&&) = delete;
   };
 }
 

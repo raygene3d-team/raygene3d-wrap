@@ -29,7 +29,7 @@ THE SOFTWARE.
 
 #pragma once
 
-#include <memory>
+#include <cstddef>
 #include <string>
 
 namespace RayGene3D
@@ -51,31 +51,29 @@ namespace RayGene3D
       bool timestamped{true};
     };
 
+    // Message bytes before adding metadata, excluding the terminating null.
+    static constexpr std::size_t MaxMessageBytes = 1023;
+
     // First use creates the session. Supply custom settings before logging.
-    static void Initialize();
-    static void Initialize(const Settings& settings);
-    static const std::string& GetFilePath();
-    static void SetConsoleLevel(Level level);
-    static void SetFileLevel(Level level);
-    static void Flush();
+    static void Initialize() noexcept;
+    static void Initialize(const Settings& settings) noexcept;
+    static const std::string& GetFilePath() noexcept;
+    static void SetConsoleLevel(Level level) noexcept;
+    static void SetFileLevel(Level level) noexcept;
+    static void Flush() noexcept;
 
 #if defined(__clang__) || defined(__GNUC__)
     __attribute__((format(printf, 4, 5)))
 #endif
-    static void Write(Level level, const char* file, int line, const char* format, ...);
+    static void Write(Level level, const char* file, int line, const char* format, ...) noexcept;
 
     [[noreturn]] static void AssertFailed(const char* expression,
                                         const char* file, int line, const char* function);
 
   private:
-    static Logger& GetInstance(const Settings* settings = nullptr);
-    explicit Logger(const Settings& settings);
-    ~Logger();
-    Logger(const Logger&) = delete;
-    Logger& operator=(const Logger&) = delete;
-
+    Logger() = delete;
     struct Impl;
-    std::unique_ptr<Impl> impl;
+    static Impl& GetInstance(const Settings* settings = nullptr);
   };
 }
 

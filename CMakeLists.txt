@@ -6,10 +6,11 @@ set(ROOT_SOURCE
   ${ROOT_DIR}/broker.cpp
 )
 
+find_package(Threads REQUIRED)
 add_library(${NAME}-log STATIC log.h log.cpp)
-target_link_libraries(${NAME}-log PRIVATE spdlog)
+target_link_libraries(${NAME}-log PUBLIC Threads::Threads)
 
-set(SOURCE base.h base.cpp wrap.h wrap.cpp
+set(SOURCE base.h base.cpp handle.h handle.cpp wrap.h wrap.cpp
   ${ROOT_SOURCE}
 )
 
@@ -23,7 +24,6 @@ target_include_directories(${NAME}-wrap PUBLIC
 )
 
 if(UNIX)
-  find_package(Threads REQUIRED)
   target_link_libraries(${NAME}-wrap PUBLIC
     Threads::Threads
     ${CMAKE_DL_LIBS}

@@ -41,9 +41,7 @@ namespace RayGene3D
     Wrap& wrap;
 
   public:
-    void Initialize() override = 0;
     void Use() override = 0;
-    void Discard() override = 0;
 
   public:
     Broker(const std::string& name, Wrap& wrap)

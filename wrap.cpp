@@ -31,22 +31,16 @@ THE SOFTWARE.
 
 namespace RayGene3D
 {
-  void Wrap::Initialize()
-  {}
-  
   void Wrap::Use()
   {
     core->Use();
     util->Use();
   }
   
-  void Wrap::Discard()
-  {}
-
-  Wrap::Wrap(Core::DeviceType device, Util::StorageType storage)
+  Wrap::Wrap(Core::DeviceType device, const DeviceDesc& desc, Util::StorageType storage)
     : Usable("raygene3d-root")
   {
-    core = std::unique_ptr<Core>(new Core(device));
+    core = std::make_unique<Core>(device, desc);
     util = std::unique_ptr<Util>(new Util(storage));
 
   }

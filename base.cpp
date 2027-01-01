@@ -26,17 +26,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ================================================================================*/
 
-
-//#pragma once
-//#include "object.h"
-
-//void Property::Initialize()
-//{
-//
-//}
-//
-//
-//void Property::Discard()
-//{
-//
-//}
+#include "base.h"
